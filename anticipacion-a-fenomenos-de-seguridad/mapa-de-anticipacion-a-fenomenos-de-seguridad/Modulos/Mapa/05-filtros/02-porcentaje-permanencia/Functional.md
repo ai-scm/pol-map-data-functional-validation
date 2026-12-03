@@ -1,4 +1,4 @@
-# Consulta integrada
+# Filtros - Porcentaje Permanencia
 
 ## 1. Identificación
 
@@ -47,7 +47,21 @@ Filtro que permite visualizar los porcentajes de permanencia de comandantes, pat
 
 ## 5. Fuente de datos
 
-### 
+### Oracle (bd Policia)
+
+- Sistema o base de datos: SIVICC
+- Esquema: USR_TRAZASGPS
+- Tabla o vista: TRAZAS_PDA_ACTUAL
+- Query Oracle: 
+
+``` sql
+SELECT * FROM 
+      USR_TRAZASGPS.TRAZAS_PDA_ACTUAL
+``` 
+Nota: Para validar diferentes consultas sobre id_persona, id_policia_ placa o alias debe consultar:
+
+- Consulta a DB Policia: [Oracle.sql](SQL/2.Oracle.sql)
+
 
 ## 6. Validaciones funcionales
 

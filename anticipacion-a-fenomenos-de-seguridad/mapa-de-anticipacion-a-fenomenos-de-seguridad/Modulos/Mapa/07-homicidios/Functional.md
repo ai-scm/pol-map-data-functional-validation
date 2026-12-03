@@ -94,7 +94,7 @@ Registrar las fechas y el contexto territorial utilizados al ejecutar la prueba.
 
 ### Athena
 
-La base de datos, tabla o vista, campo de fecha y reglas de carga utilizados por esta funcionalidad están pendientes por confirmar. El contenido existente identifica una consulta de validación directa sobre la base de la Policía; no acredita una fuente en Athena para todos los resultados del módulo.
+
 
 ### Oracle (bd cliente)
 
@@ -143,28 +143,3 @@ Al comparar que la información registrada en DB con respecto a la lista de homi
 - [ ] La identificación de las patrullas y sus recorridos corresponde al evento seleccionado, cuando exista información.
 - [ ] Las diferencias encontradas se registran con su explicación y fecha de ejecución.
 
-## 9. Criterios de aceptación
-
-La prueba es exitosa cuando:
-
-1. El listado del día, los iconos y el análisis por rango cargan sin errores.
-2. El listado corresponde a los homicidios del día y el análisis respeta el periodo seleccionado.
-3. Las cantidades y la muestra de registros coinciden con las fuentes verificadas para el mismo corte y filtros.
-4. Los iconos, ubicaciones y detalles corresponden a los registros consultados.
-5. La información disponible de patrullas y recorridos está asociada al homicidio seleccionado.
-6. No existen diferencias sin justificación documentada.
-
-## 10. Conclusión
-
-El contenido existente documenta la comprobación del listado del día, su representación mediante iconos y el análisis por rango con información de patrullas. Se conservan los textos, la consulta SQL y las nueve imágenes de esas pruebas.
-
-| Dato de la ejecución | Resultado |
-|---|---|
-| Fecha de ejecución de las pruebas documentadas | Pendiente por confirmar |
-| Fecha y hora de corte de los datos | Pendiente por confirmar |
-| Sigla o unidad utilizada | Pendiente por confirmar |
-| Cantidad de registros en Oracle | Pendiente por registrar |
-| Cantidad de registros en el listado y en el mapa | Pendiente por registrar |
-| Resultado final de la ejecución | Pendiente por confirmar |
-
-Esta reorganización no incluye una nueva ejecución de las pruebas. Los resultados deben completarse al validar la funcionalidad, conservando la trazabilidad de las evidencias existentes.

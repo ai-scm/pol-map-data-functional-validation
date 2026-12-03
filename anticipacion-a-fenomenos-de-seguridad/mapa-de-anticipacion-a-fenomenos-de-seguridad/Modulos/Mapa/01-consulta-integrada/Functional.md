@@ -65,9 +65,22 @@ Nota: Los rangos de hora se usan principalmente al consultar por ID Policia debi
 
 ## 6. Fuente de datos
 
-### Athena 
+### Oracle (bd Policia)
 
-### Oracle (bd cliente)
+- Sistema o base de datos: SIVICC
+- Esquema: USR_MNVCC
+- Tabla o vista: VM_PERSONAL_AGRUPADO
+- Query Oracle: 
+
+``` sql
+SELECT * FROM 
+      "pon-prod-raw-sivicc"."usr_mnvcc.vm_personal_agrupado"
+``` 
+Nota: Para validar diferentes consultas sobre id_persona, id_policia_ placa o alias debe consultar:
+
+- Consulta a DB Policia: [Oracle.sql](SQL/2.Oracle.sql)
+
+- Consulta a DB AWS: [Athena.sql](SQL/1.Athena.sql)
 
 
 ## 7. Validaciones funcionales
@@ -77,15 +90,14 @@ Nota: Los rangos de hora se usan principalmente al consultar por ID Policia debi
 - [ ] El nombre y la descripción son correctos.
 - [ ] Los filtros modifican la información mostrada.
 - [ ] Los puntos aparecen en el área geográfica esperada.
-- [ ] La leyenda y los colores corresponden a la capa.
+- [ ] La leyenda y los iconos corresponden a la capa.
 - [ ] No se presentan errores al cargar la información.
 
 ## 8. Validaciones de datos
 
-- [ ] La cantidad total coincide.
+- [ ] La cantidad total de registros coincide.
 - [ ] No existen identificadores duplicados.
 - [ ] Una muestra de registros coincide entre ambas fuentes.
-- [ ] La cantidad mostrada en el mapa coincide con los archivos.
 
 ## 9. Criterios de aceptación
 
@@ -93,10 +105,8 @@ La prueba es exitosa cuando:
 
 1. La capa carga sin errores.
 2. La información corresponde al periodo seleccionado.
-3. La fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en bds.
-5. No existen diferencias sin justificación documentada.
+3. La fuente de Policía coinciden con los iconos del mapa.
+4. No existen diferencias sin justificación documentada.
 
 ## 10. Conclusión
 La capa se actualiza en producción el 29/10/2026

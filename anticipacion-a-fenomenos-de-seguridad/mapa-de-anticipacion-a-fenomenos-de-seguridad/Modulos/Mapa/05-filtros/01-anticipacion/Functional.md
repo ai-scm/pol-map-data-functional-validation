@@ -1,4 +1,4 @@
-# Consulta integrada
+# Filtros - Anticipación
 
 ## 1. Identificación
 

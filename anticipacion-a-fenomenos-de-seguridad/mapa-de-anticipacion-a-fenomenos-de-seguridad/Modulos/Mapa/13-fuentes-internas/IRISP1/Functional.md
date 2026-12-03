@@ -1,4 +1,4 @@
-# MTRS
+# Fuentes Internas - Iris P1
 
 ## 1. Identificación
 
@@ -6,9 +6,9 @@
 
 | Campo | Valor |
 |---|---|
-| ID | POL-MAPA-001 |
+| ID | POL-MAPA-013 |
 | Módulo | Fuentes Internas |
-| Capa | Capa MTRS |
+| Capa | Capa Iris P1 |
 | Frecuencia de actualización | Diaria |
 | Hora de carga del Data Lake | 04:00 a. m. |
 | Última actualización del caso | AAAA-MM-DD |
@@ -17,7 +17,7 @@
 
 ## 2. Descripción
 
-Esta capa hace referencia a la Mesa Técnica de Riesgos Sociales, que ofrece datos georreferenciados correspondientes al último año.  
+La capa del Instrumento de Recolección de Información del Servicio de Policía contiene información georreferenciada sobre los Iris P1 de los últimos 6 meses. 
 
 ## 3. Ruta de acceso
 
@@ -34,11 +34,11 @@ Esta capa hace referencia a la Mesa Técnica de Riesgos Sociales, que ofrece dat
 
 1. Seleccionar `Sigla y/o unidad hija`
 2. Abrir el modulo de `fuentes internas`.
-3. Activar la capa `MTRS`.
+3. Activar la capa `IRIS P1`.
 4. Aplicar los filtros requeridos.
 
 <p align="center">
-  <img src="4i.png" width="500">
+  <img src="3i.png" width="500">
 </p>
 
 ## 5. Parámetros y filtros de prueba
@@ -56,34 +56,39 @@ Esta capa hace referencia a la Mesa Técnica de Riesgos Sociales, que ofrece dat
 ### Base de datos de la Policía
 
 - Sistema o base de datos: DISEC
-- Esquema: USR_DISEC
-- Tabla o vista: V_MTRS_RIESGO_UBICACION
+- Esquema: usr_disec
+- Tabla o vista: V_GENERAL_IRISP
 - Consulta a DB Policia: [Oracle.sql](sql/2.Oracle.sql)
 - Query Oracle: 
 
 ``` sql
-SELECT * FROM USR_DISEC.V_MTRS_RIESGO_UBICACION WHERE sigla = 'MEBOG';
+SELECT * 
+  FROM USR_DISEC.V_GENERAL_IRISP
+        WHERE estado_existencia != 'No existe' 
+        AND sigla_unidad = 'MEBOG';
 ```
 
 <p align="center">
-<img src="25i.png" width="300">
+<img src="24i.png" width="300">
 
 
 ### Data Lake en Athena
 
 - DataSource: AwsDataCatalog
 - DataBase: pon-prod-raw-disec
-- Table: usr_disec.v_mtrs_riesgo_ubicacion
+- Table: usr_disec.v_evos_planes
 - Consulta Athena: [athena.sql](sql/1.Athena.sql)
 - Query: 
 
 ``` sql
-SELECT * FROM "pon-prod-raw-disec"."usr_disec.v_mtrs_riesgo_ubicacion"
-where sigla = 'MEBOG';
+SELECT * 
+  FROM "pon-prod-raw-disec"."usr_disec.v_general_irisp" 
+        WHERE estado_existencia != 'No existe' 
+        AND sigla_unidad = 'MEBOG'
 ```
 
 <p align="center">
-<img src="19i.png" width="300">
+<img src="18i.png" width="300">
 </p>                                     
 
 ## 7. Validaciones funcionales
@@ -104,18 +109,3 @@ where sigla = 'MEBOG';
 - [ ] No existen identificadores duplicados.
 - [ ] Una muestra de registros coincide entre ambas fuentes.
 - [ ] La cantidad mostrada en el mapa coincide con Athena.
-
-## 9. Criterios de aceptación
-
-La prueba es exitosa cuando:
-
-1. La capa carga sin errores.
-2. La información corresponde al periodo seleccionado.
-3. Athena y la fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en Athena.
-5. No existen diferencias sin justificación documentada.
-
-
-## 10. Conclusión
-La capa tiene una diferencia de 6 registros entre el contador de mapas (477) y la consulta en athena (471). La consulta en Oracle arroja (471) registros coincidiendo con la consulta en athena.

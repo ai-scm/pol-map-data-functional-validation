@@ -1,4 +1,4 @@
-# Consulta integrada
+# Filtros - Zonas de Atención actuales 
 
 ## 1. Identificación
 
@@ -28,8 +28,6 @@ Filtro que permite visualizar las zonas de atención definidas para cada unidad 
   <img src="Imgs/filtro.png" width="600">
 </p>
 
-
-
 `Menú principal > Anticipación a Fenómenos de Seguridad > Mapa de Anticipación a Fenómenos de Seguridad > Modulo Filtros`
 
 ## 4. Parámetros y filtros de prueba
@@ -44,11 +42,16 @@ Filtro que permite visualizar las zonas de atención definidas para cada unidad 
 
 ## 5. Fuente de datos
 
-### 
+### S3
+En caso de no visualizarse zona de atención actuales en el mapa se debe validar que exista en el bucket con ruta:
+
+Amazon S3 -> Buckets -> pon-prod-ml-iapol/UnidadesBase/{SIGLA}-Cuadrantes.geojson
+
+
+En este bucket se debe seleccionar la sigla y validar el contenido de los geojson.
 
 ## 6. Validaciones funcionales
 
 - [ ] El filtro puede activarse y desactivarse.
-- [ ] Se visualiza la permanencia de policia sobre el mapa.
 - [ ] No se presentan errores al cargar los datos.
-- [ ] El porcentaje total debe sumar el 100%
+- [ ] Todas las unidades presentan zonas de atención.

@@ -1,4 +1,4 @@
-# Consulta integrada
+# Microterritorios
 
 ## 1. Identificación
 
@@ -9,7 +9,7 @@
 | Frecuencia de actualización | null |
 | Hora de carga del Data Lake | null |
 | Última actualización modulo | 05/11/2026 |
-| Responsable | Null |
+| Responsable | Braider Urango |
 
 ## 2. Descripción
 
@@ -29,7 +29,7 @@ Módulo que permite delimitar y gestionar microterritorios a nivel de sigla y su
 
 - Ruta resumida:
 
-`Menú principal > Anticipación a Fenómenos de Seguridad > Mapa de Anticipación a Fenómenos de Seguridad > Modulo Consulta Integrada`
+`Menú principal > Anticipación a Fenómenos de Seguridad > Mapa de Anticipación a Fenómenos de Seguridad > Módulo Microterritorios`
 
 ## 4. Activación de la capa
 
@@ -42,7 +42,7 @@ Módulo que permite delimitar y gestionar microterritorios a nivel de sigla y su
   <img src="Imgs/dibujo.png" width="600">
 </p>
 
-5. al dar enter 
+5. dar enter 
 6. Ingresar el nombre y seleccionar los delitos y comportamientos, clase de factores, factores de riesgo y capacidades institucionales.
 7. Definir las fechas de inicio y fin del periodo de análisis.
 8. Adjuntar, opcionalmente, un documento de percepción de seguridad en formato PDF, DOC o DOCX.
@@ -108,9 +108,37 @@ análisis disponibles.
 
 ## 6. Fuente de datos
 
-### Athena 
+La información siguiente se basa en la [documentación técnica de Microterritorios](<Documentación Técnica.md>), revisada el 06/11/2026. La infraestructura principal fue contrastada entonces mediante consultas de lectura; sus detalles deben verificarse para el ambiente y fecha de la prueba.
+
+### Datos del microterritorio y documentos
+
+El polígono, la caracterización, las fechas, los análisis y los documentos adjuntos se almacenan en Amazon S3, en el bucket `pon-prod-microterritorios`. El servicio mantiene un índice y puede guardar una copia del mismo microterritorio por cada estación que intersecta el polígono. El identificador UUID representa el microterritorio; varias copias asociadas al mismo UUID no son microterritorios diferentes.
+
+Las geometrías de unidades base y el catálogo de delitos por sigla se consultan en S3, en el bucket `pon-prod-ml-iapol`. Las unidades base permiten identificar las estaciones que intersectan el área dibujada.
+
+### Athena
+
+El análisis consulta información de SIEDCO para calcular las estadísticas delictivas del territorio. Athena también se utiliza para el catálogo de factores de riesgo y para capturas por delito en `pon-prod-capas-iapol.capa_10`. El nombre exacto de la tabla utilizada para cada consulta de SIEDCO y factores de riesgo está pendiente de confirmar en la configuración vigente.
+
+El análisis SIEDCO y las fuentes de actividad utilizan una ventana móvil de tres semanas respecto al momento de ejecución. Se descartan coordenadas inválidas y se seleccionan los puntos dentro del polígono; la documentación técnica indica que los puntos exactamente sobre el borde no se incluyen. La fecha de inicio del formulario no determina por sí sola el periodo histórico consultado.
 
 ### Oracle (bd cliente)
+
+| Fuente | Información documentada |
+|---|---|
+| SIVICC — `USR_MNVCC.AUDITORIA_CONS_PERSONA` | Consultas de antecedentes de personas para el análisis de actividad policial. |
+| DBOPER — `USR_CNP.CNP_HECHOS` | Información de comparendos. |
+| DISEC — `USR_DISEC.VM_GENERAL_IRISP` | Contexto geográfico de IRIS P1. |
+
+IRIS P1 se consulta como una captura geográfica de estructuras, sin la ventana temporal de tres semanas. El estado de la conexión, la fecha de consulta y los filtros efectivos deben confirmarse al ejecutar la validación.
+
+### PostgreSQL y análisis
+
+La documentación técnica identifica `public.hechos_z1_v2` para incautaciones RNMC, con el filtro `incautacion = '1'`, y `public.v_planes_programados_historico` para planes GESCOV programados. La programación de un plan no demuestra su ejecución.
+
+El servicio combina el análisis delictivo, la actividad policial y el contexto IRIS P1; también puede generar resúmenes y diagnósticos narrativos. Una fuente externa o narrativa puede fallar y dejar información vacía o incompleta, por lo que un resultado vacío debe contrastarse con la disponibilidad de la fuente.
+
+La actualización documentada se solicita diariamente para microterritorios elegibles con al menos 21 días desde la fecha de inicio. Una solicitud aceptada o una fecha de análisis actual no garantizan por sí solas que todas las fuentes se hayan procesado correctamente.
 
 
 ## 7. Validaciones funcionales
@@ -118,28 +146,10 @@ análisis disponibles.
 - [ ] La capa puede activarse y desactivarse.
 - [ ] El detalle del punto muestra los campos definidos.
 - [ ] El nombre y la descripción son correctos.
-- [ ] Los filtros modifican la información mostrada.
 - [ ] Los puntos aparecen en el área geográfica esperada.
-- [ ] La leyenda y los colores corresponden a la capa.
 - [ ] No se presentan errores al cargar la información.
+- [ ] El formulario permite guardar y recuperar la geometría, caracterización y fechas del microterritorio.
+- [ ] Las pestañas de análisis, actividad policial, IRIS P1 y evaluación subjetiva muestran la información disponible.
+- [ ] Los documentos adjuntos se pueden consultar cuando existen.
 
-## 8. Validaciones de datos
 
-- [ ] La cantidad total coincide.
-- [ ] No existen identificadores duplicados.
-- [ ] Una muestra de registros coincide entre ambas fuentes.
-- [ ] La cantidad mostrada en el mapa coincide con los archivos.
-
-## 9. Criterios de aceptación
-
-La prueba es exitosa cuando:
-
-1. La capa carga sin errores.
-2. La información corresponde al periodo seleccionado.
-3. La fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en bds.
-5. No existen diferencias sin justificación documentada.
-
-## 10. Conclusión
-La capa se actualiza en producción el 29/10/2026

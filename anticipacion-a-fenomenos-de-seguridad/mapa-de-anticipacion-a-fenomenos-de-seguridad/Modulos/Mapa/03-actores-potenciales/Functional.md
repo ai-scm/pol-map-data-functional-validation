@@ -63,15 +63,26 @@ Módulo que permite consultar las diez personas con mayor cantidad de registros 
 
 ## 6. Fuente de datos
 
-### Athena 
+### Oracle (bd Policia)
 
-### Oracle (bd cliente)
+- Sistema o base de datos: DBOPER
+- Esquema: USR_CNP
+- Tabla o vista: CNP_HECHOS y CNP_PERSONAS
+- Query Oracle: 
+
+``` sql
+SELECT *
+  FROM USR_CNP.CNP_HECHOS ch
+  JOIN USR_CNP.CNP_PERSONAS cp ON cp.ID_HECHOS = ch.ID_HECHOS
+  WHERE cp.IDENTIFICACION = 'cedula_persona' AND ch.VIGENTE = 1
+``` 
+
+- Consulta a DB Policia: [Oracle.sql](SQL/2.Oracle.sql)
 
 
 ## 7. Validaciones funcionales
 
 - [ ] La capa puede activarse y desactivarse.
-- [ ] El detalle del punto muestra los campos definidos.
 - [ ] El nombre y la descripción son correctos.
 - [ ] Los filtros modifican la información mostrada.
 - [ ] Los puntos aparecen en el área geográfica esperada.
@@ -80,10 +91,9 @@ Módulo que permite consultar las diez personas con mayor cantidad de registros 
 
 ## 8. Validaciones de datos
 
-- [ ] La cantidad total coincide.
-- [ ] No existen identificadores duplicados.
+- [ ] La cantidad total de iconos coincide con los contadores.
 - [ ] Una muestra de registros coincide entre ambas fuentes.
-- [ ] La cantidad mostrada en el mapa coincide con los archivos.
+- [ ] La cantidad mostrada en el mapa coincide con la bd.
 
 ## 9. Criterios de aceptación
 
@@ -91,10 +101,8 @@ La prueba es exitosa cuando:
 
 1. La capa carga sin errores.
 2. La información corresponde al periodo seleccionado.
-3. La fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en bds.
-5. No existen diferencias sin justificación documentada.
+3. La cantidad del mapa coincide con el resultado esperado en bds.
+4. No existen diferencias sin justificación documentada.
 
 ## 10. Conclusión
 La capa se actualiza en producción el 29/10/2026

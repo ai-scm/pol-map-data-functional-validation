@@ -7,7 +7,7 @@
 | Campo | Valor |
 |---|---|
 | ID | POL-MAPA-002 |
-| Módulo | Fuentes Externas |
+| Módulo | Ataque con Drones |
 | Capa | Capa Ataque con Drones |
 | Frecuencia de actualización | null |
 | Hora de carga del Data Lake | null |

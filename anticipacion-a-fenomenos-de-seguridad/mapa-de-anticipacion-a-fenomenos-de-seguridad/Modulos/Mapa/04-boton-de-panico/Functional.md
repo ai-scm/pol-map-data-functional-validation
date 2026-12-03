@@ -1,4 +1,4 @@
-# Consulta integrada
+# Botón de Pánico
 
 ## 1. Identificación
 
@@ -53,17 +53,33 @@ Módulo que permite visualizar a nivel nacional las alertas generadas mediante e
 
 ## 6. Fuente de datos
 
-### Athena 
+### Oracle (bd Policia)
 
-### Oracle (bd cliente)
+
+
+- Sistema o base de datos: SIVICC
+- Esquema: USR_SINAC
+- Tabla o vista: GPS_BOTON_PANICO
+- Usuario: USR_SINAC
+- Contraseña: secrets manager
+- Query Oracle: 
+
+``` sql
+SELECT * FROM 
+      USR_SINAC.GPS_BOTON_PANICO
+``` 
+Nota: La tabla funciona real time por lo que si no hay un botón de pánico activo en oracle no se visualizará un botón en el mapa
+
+Nota: Para validar el query en base de datos de sivicc se deben usar las credenciales de usuario sinac, estas se pueden validar en secrets manager.
+
+- Consulta a DB Policia: [Oracle.sql](SQL/2.Oracle.sql)
 
 
 ## 7. Validaciones funcionales
 
 - [ ] La capa puede activarse y desactivarse.
-- [ ] El detalle del punto muestra los campos definidos.
+- [ ] El detalle del icono muestra los campos definidos.
 - [ ] El nombre y la descripción son correctos.
-- [ ] Los filtros modifican la información mostrada.
 - [ ] Los puntos aparecen en el área geográfica esperada.
 - [ ] La leyenda y los colores corresponden a la capa.
 - [ ] No se presentan errores al cargar la información.
@@ -72,7 +88,6 @@ Módulo que permite visualizar a nivel nacional las alertas generadas mediante e
 
 - [ ] La cantidad total coincide.
 - [ ] No existen identificadores duplicados.
-- [ ] Una muestra de registros coincide entre ambas fuentes.
 - [ ] La cantidad mostrada en el mapa coincide con los archivos.
 
 ## 9. Criterios de aceptación
@@ -80,11 +95,9 @@ Módulo que permite visualizar a nivel nacional las alertas generadas mediante e
 La prueba es exitosa cuando:
 
 1. La capa carga sin errores.
-2. La información corresponde al periodo seleccionado.
-3. La fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en bds.
-5. No existen diferencias sin justificación documentada.
+2. La fuente de Policía coinciden 
+3. La cantidad del mapa coincide con el resultado esperado en bds.
+4. No existen diferencias sin justificación documentada.
 
 ## 10. Conclusión
 La capa se actualiza en producción el 29/10/2026

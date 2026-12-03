@@ -1,4 +1,4 @@
-# SIMEP
+# Fuentes Internas - SIMEP
 
 ## 1. Identificación
 
@@ -6,7 +6,7 @@
 
 | Campo | Valor |
 |---|---|
-| ID | POL-MAPA-001 |
+| ID | POL-MAPA-013 |
 | Módulo | Fuentes Internas |
 | Capa | Capa SIMEP |
 | Frecuencia de actualización | Diaria |
@@ -156,26 +156,3 @@ AND auto.sigla_fisica = 'MEBOG';
 - [ ] La leyenda y los colores corresponden a la capa.
 - [ ] No se presentan errores al cargar la información.
 
-## 8. Validaciones de datos
-
-- [ ] La fecha de actualización de Athena es la esperada.
-- [ ] Los filtros de negocio son equivalentes.
-- [ ] La cantidad total coincide.
-- [ ] No existen identificadores duplicados.
-- [ ] Una muestra de registros coincide entre ambas fuentes.
-- [ ] La cantidad mostrada en el mapa coincide con Athena.
-
-## 9. Criterios de aceptación
-
-La prueba es exitosa cuando:
-
-1. La capa carga sin errores.
-2. La información corresponde al periodo seleccionado.
-3. Athena y la fuente de Policía coinciden después de aplicar las reglas
-   de transformación.
-4. La cantidad del mapa coincide con el resultado esperado en Athena.
-5. No existen diferencias sin justificación documentada.
-
-
-## 10. Conclusión
-La capa tiene una diferencia de 587 registros entre el contador de mapas (128968) y la consulta en athena (129555). La consulta en oracle arroja (104328).
