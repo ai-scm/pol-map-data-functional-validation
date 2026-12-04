@@ -5,91 +5,61 @@
 | Campo | Valor |
 |---|---|
 | ID | POL-MAPA-006 |
-| Capas | Antecedentes |
-| Frecuencia de actualización | null |
-| Hora de carga del Data Lake | null |
-| Última actualización documento | 24/11/2026 |
-| Responsable | null |
+| Capa | Antecedentes |
+| Frecuencia de actualización | Pendiente por confirmar para cada fuente |
+| Hora de carga del Data Lake | Pendiente por confirmar |
+| Última actualización documento | 04/12/2026 |
+| Responsable | Pendiente por confirmar |
 
 ## 2. Descripción
 
-Filtro que permite visualizar patrullas de policias asignadas a una zona de atención en tiempo real, 
+Permite visualizar consultas georreferenciadas de antecedentes de personas, vehículos e IMEI, con opciones para mostrar únicamente los resultados positivos.
+
+Opciones documentadas: Antecedentes: Personas, Vehículos e IMEI; cada una dispone de la opción Solo positivos.
 
 ## 3. Ruta de Acceso y activación de la capa
 
 1. Ingresar al aplicativo `IAPOL`.
-2. Abrir el módulo `Anticipación a Fenómenos de Seguridad`.
-3. Seleccionar el submódulo `Mapa de Anticipación a Fenómenos de Seguridad`.
-4. Ingresar a `Mapa`.
-5. Elegir una unidad o sigla
+2. Abrir `Anticipación a Fenómenos de Seguridad` y seleccionar `Mapa de Anticipación a Fenómenos de Seguridad`.
+3. Ingresar a `Mapa` y elegir una sigla o unidad.
+4. Abrir `Filtro por Fechas`, seleccionar día específico, rango o comparación y completar los intervalos requeridos.
 
 <p align="center">
-  <img src="Imgs/filtro.png" width="600">
+  <img src="Imgs/cap.png" width="200">
 </p>
 
-6. Dar clic sobre una patrulla despliega un pop up con la información relacionada a la patrulla
-7. La información en el popup de cada patrulla debe cargar completamente.
+5. Hacer clic en `Aplicar Filtro` y activar la opción de Antecedentes que se desea consultar.
+6. Revisar los puntos y seleccionar uno para consultar su detalle; desactivar la capa al finalizar.
 
-<p align="center">
-  <img src="Imgs/pat.png" width="200">
-</p>
-
-### Tipos de patrullas
-
-| Color / Icono | Significado | Imagen |
-|:---:|---|:---:|
-| 🟢 Verde | Patrulla dentro de su cuadrante asignado. | <img src="Imgs/pat5.png" width="80"> |
-| 🔴 Rojo | Patrulla fuera de su cuadrante asignado. | <img src="Imgs/pat4.png" width="80"> |
-| 🟡 Amarillo | Patrulla sin movimiento durante más de 20 minutos. | <img src="Imgs/pat3.png" width="80"> |
-| 🔵 Azul | Patrulla atendiendo un MDP. | <img src="Imgs/pat2.png" width="80"> |
-| 🏍️ Moto | Patrulla en camino para atender un MDP. | <img src="Imgs/pat1.png" width="80"> |
-
-
-`Menú principal > Anticipación a Fenómenos de Seguridad > Mapa de Anticipación a Fenómenos de Seguridad > Modulo Filtros`
+`Menú principal > Anticipación a Fenómenos de Seguridad > Mapa de Anticipación a Fenómenos de Seguridad > Filtro por Fechas > Antecedentes`
 
 ## 4. Parámetros y filtros de prueba
 
-<p align="center">
-
 | Parámetro | Valor utilizado | Obligatorio |
 |---|---|---|
-| Sigla | Todos | SI |
-| Unidades hijas | Todos | NO |
-</p>
+| Sigla o unidad | Seleccionar el territorio de la prueba | Sí |
+| Fecha y hora | Día, rango o dos intervalos para comparación | Sí |
+| Capa | Seleccionar la opción que se desea consultar | Sí |
+
+Para una sigla completa el servicio no envía filtro de unidad. Para una unidad subordinada incluye la unidad y sus descendientes. Registrar los intervalos exactos y el ámbito territorial al comparar resultados.
 
 ## 5. Fuente de datos
 
-### Oracle (bd Policia)
+El servicio consulta las tablas PostgreSQL `public.auditoria_cons_persona_v2`, `public.auditoria_cons_vehiculo_v2` y `public.auditoria_cons_imei_v2`. Persona usa `fecha`; vehículo e IMEI usan `fecha_creacion`.
 
-- Sistema o base de datos: SIVICC
-- Esquema: USR_MNVCC
-- Tabla o vista: AUDITORIA_SESION_MOVIL
-- Query Oracle: 
+[Consultas PostgreSQL: secciones 1 a 6](../SQL/2.RDS-Postgres.sql) · [Validación GESCOV y antecedentes](../validacion-gescov-antecedentes/README.md).
 
-``` sql
-SELECT TRUNC(FECHA, 'HH24') AS hora, COUNT(*) AS sesiones
-  FROM USR_MNVCC.AUDITORIA_SESION_MOVIL
-  WHERE FECHA >= TRUNC(SYSDATE)
-  GROUP BY TRUNC(FECHA, 'HH24')
-  ORDER BY 1;
+Los archivos SQL compartidos contienen ejemplos de solo lectura para DEGUV y un periodo concreto; se deben adaptar al territorio y corte de la prueba. Los archivos `SQL/1.Athena.sql` de esta carpeta contienen únicamente un comentario y no constituyen consultas de validación.
 
+Solo positivos aplica `tiene_antecedentes = true`. Una consulta de antecedentes es un registro de consulta y no implica por sí misma un delito.
 
-SELECT TRUNC(FECHA, 'HH24')
-          + FLOOR(TO_NUMBER(TO_CHAR(FECHA, 'MI')) / 30) * 30 / 1440 AS intervalo,
-        COUNT(*) AS sesiones
-  FROM USR_MNVCC.AUDITORIA_SESION_MOVIL
-  WHERE FECHA >= TRUNC(SYSDATE)
-  GROUP BY TRUNC(FECHA, 'HH24')
-            + FLOOR(TO_NUMBER(TO_CHAR(FECHA, 'MI')) / 30) * 30 / 1440
-  ORDER BY 1;
-``` 
-Nota: La consulta funciona en real time por lo que si la policia tiene problemas con las PDAs de los agenden va a variar el numero de registros ya que estos dependen de la sesión inciada en dichas PDAs
-
-- Consulta a DB Policia: [Oracle.sql](SQL/2.Oracle.sql)
-
+El servicio descarta registros sin coordenadas válidas o fuera del rango geográfico configurado; el mapa también elimina filas idénticas. Por ello un conteo SQL no equivale automáticamente a los puntos visualizados. La evidencia de las consultas corresponde a la revisión indicada en los archivos compartidos; no se ejecutaron en esta actualización.
 
 ## 6. Validaciones funcionales
 
-- [ ] El filtro puede activarse y desactivarse.
-- [ ] Se visualiza la permanencia de patrullas de policia sobre el mapa.
-- [ ] No se presentan errores al cargar los datos.
+- [ ] La opción correspondiente aparece en el panel de capas y puede activarse y desactivarse.
+- [ ] Los filtros de territorio y fechas modifican los resultados de acuerdo con la consulta.
+- [ ] Los puntos aparecen en el área esperada y su detalle corresponde al registro.
+- [ ] El resultado vacío y un error de consulta se distinguen durante la prueba.
+- [ ] Las capas y puntos de un intervalo anterior se actualizan al aplicar otro filtro.
+
